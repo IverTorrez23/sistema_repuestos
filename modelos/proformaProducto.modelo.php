@@ -13,6 +13,8 @@
 		private $precio_unitario_venta;
 		private $precio_descuento; //V=Precio venta normal, F=precio facturado, D= descuento
 		private $estado;
+		private $porcentaje_descuento;
+		private $precio_con_descuento;
 
 
 		public function VentaProducto()
@@ -29,6 +31,8 @@
 			$this->precio_unitario_venta = 0;
 			$this->precio_descuento = 0;
 			$this->estado = "";
+			$this->porcentaje_descuento = 0;
+			$this->precio_con_descuento = 0;
 		}
 
 		public function setid_proformaProducto($valor)
@@ -130,6 +134,22 @@
 		{
 			return $this->estado;
 		}
+		public function set_porcentajeDescuento($valor)
+		{
+			$this->porcentaje_descuento = $valor;
+		}
+		public function get_porcentajeDescuento()
+		{
+			return $this->porcentaje_descuento;
+		}
+		public function set_precioConDescuento($valor)
+		{
+			$this->precio_con_descuento = $valor;
+		}
+		public function get_precioConDescuento()
+		{
+			return $this->precio_con_descuento;
+		}
 		
 		public function guardarProformaProducto()
 		{
@@ -142,7 +162,10 @@
 												  precio_venta_facturado,
 												  precio_unitario_venta,
 												  precio_descuento,
-												  estado) VALUES('$this->subtotal_proforma',
+												  estado,
+												  porcentaje_descuento,
+												  precio_con_descuento
+												  ) VALUES('$this->subtotal_proforma',
 																 '$this->cantidad_prod',
 																 '$this->id_compra_producto',
 																 '$this->id_proforma',
@@ -151,7 +174,9 @@
 																 '$this->precio_venta_facturado',
 																 '$this->precio_unitario_venta',
 																 '$this->precio_descuento',
-																 '$this->estado')";
+																 '$this->estado',
+																 '$this->porcentaje_descuento',
+																 '$this->precio_con_descuento')";
 			if (parent::ejecutar($sql))
 				return true;
 			else

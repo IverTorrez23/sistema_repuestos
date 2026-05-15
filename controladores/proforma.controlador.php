@@ -51,6 +51,7 @@ function ctrlguardarProforma()
 	$objventa->set_usuarioBaja(0);
 	$objventa->set_fechBaja('');
     $objventa->set_fechaRegistro($fechaHora);
+	$objventa->set_montoDolar($_POST['montoTotalUsd']);
 	if ($objventa->guardarProforma()) {
 		/*preguntamos si hay cliente seleccionado*/
 		$resultultventa = $objventa->mostrarUltimaProforma();

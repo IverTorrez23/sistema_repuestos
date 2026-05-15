@@ -110,7 +110,9 @@ session_start();
         $_GET["ruta"] == "cierre-cajas" ||
         $_GET["ruta"] == "reporte-compras" ||
         $_GET["ruta"] == "reporte-compras" ||
-        $_GET["ruta"] == "reg-proforma" || 
+        $_GET["ruta"] == "reg-proforma" ||
+        $_GET["ruta"] == "reg-proforma-nueva" ||
+        $_GET["ruta"] == "tabla-config" ||  
         $_GET["ruta"] == "reporte-proformas" ||
         $_GET["ruta"] == "almacen" ||
         $_GET["ruta"] == "salir"

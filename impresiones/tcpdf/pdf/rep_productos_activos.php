@@ -101,9 +101,12 @@ $bloqueCabeceraDetalle = <<<EOF
 <table border="0.1px">
   <thead>
      <tr id="fila1" style="background-color:#e8e8e8;">
-                  <th style="text-align:center; "># Nº</th>
-                  <th style="text-align:center; ">Producto</th>
-                  <th style="text-align:center; ">Medidas</th>               
+                  <th style="text-align:center; width: 10%;"># Nº</th>
+                  <th style="text-align:center; width: 50%;">Producto</th>
+                  <th style="text-align:center; width: 10%;">Medidas</th>
+                  <th style="text-align:center; width: 10%;">P. Facturado</th>
+                  <th style="text-align:center; width: 10%;">P. Simple</th>
+                  <th style="text-align:center; width: 10%;">Stock</th>               
     </tr>
   </thead>
 </table>
@@ -117,12 +120,15 @@ $obj = new Producto();
 $resultado = $obj->listarProductosActivos();
 while ($fila = mysqli_fetch_object($resultado)) {
    $bloqueDatosDetalle = <<<EOF
-                    <table border="0.1px">
+                    <table border="0.1px" cellpadding="1">
                     <thead>
                      <tr style="page-break-inside: avoid;background-color:$alertaColor; color:$colorTexto; " nobr="true">
-                     <th style="text-align:center; ">$contador</th>
-                     <th style="text-align:left; ">$fila->nombre_producto</th>
-                     <th style="text-align:left; ">$fila->descripcion</th>                           
+                     <th style="text-align:center; width: 10%;">$contador</th>
+                     <th style="text-align:left; width: 50%;">$fila->nombre_producto</th>
+                     <th style="text-align:left; width: 10%;">$fila->descripcion</th>
+                     <th style="text-align:right; width: 10%;">$fila->precio_facturado</th>
+                     <th style="text-align:right; width: 10%;">$fila->precio_simple</th>
+                     <th style="text-align:right; width: 10%;">$fila->stock_simple</th>                           
                      </tr>
                      </thead>
                     </table>

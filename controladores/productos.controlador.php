@@ -29,7 +29,7 @@ if (isset($_POST["btnelimprod"]))
 			$obj->set_CodigoProducto($_POST["nuevoCodigo"]);
 			$obj->set_Descripcion($_POST["nuevoDescripcion"]);
 			$obj->set_StokFacturado(0);
-			$obj->set_StokSimple(0);
+			$obj->set_StokSimple($_POST["nuevoStock"]);
 			
 			$obj->set_estadoProducto("Activo");
 			$obj->set_idMarca($_POST["selectNuevoMarca"]);
@@ -41,6 +41,8 @@ if (isset($_POST["btnelimprod"]))
 			$obj->set_fecha_baja("");
 			$obj->set_fecha_modificacion($fechaHora);
 			$obj->set_idalmacen($_POST["selectNuevoalmacen"]);
+			$obj->set_precioFacturado($_POST["nuevoPfact"]);
+			$obj->set_precioSimple($_POST["nuevoPSimp"]);
 			if ($obj->guardarProducto()) 
 			{
 				echo 1;
@@ -95,6 +97,9 @@ if (isset($_POST["btnelimprod"]))
 				$obj->set_idCategoria($_POST["selecteditCateg"]);
 				$obj->set_idalmacen($_POST["selecteditalmacen"]);
 				$obj->set_fecha_modificacion($fechaHora);
+				$obj->set_precioFacturado($_POST["editPfact"]);
+			    $obj->set_precioSimple($_POST["editPSimp"]);
+				$obj->set_StokSimple($_POST["editStock"]);
 				if ($obj->actualizarProducto()) 
 					{
 						echo 1;

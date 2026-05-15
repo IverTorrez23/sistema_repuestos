@@ -55,8 +55,9 @@ if ($_SESSION["usuarioEmp"] != "") {
               <th>Nombre</th>
               <th>Codigo</th>
               <th>Medidas</th>
-              <!-- <th>Marca</th>
-              <th>Categoria</th> -->
+              <th>P. Facturado</th>
+              <th>P. Simple</th> 
+              <th>Stock</th> 
               <th>Fecha alta</th>
              
               <?php
@@ -84,7 +85,10 @@ if ($_SESSION["usuarioEmp"] != "") {
 
                 $fila->idmarca . "||" .
                 $fila->idcategoria . "||" .
-                $fila->id_almacen;
+                $fila->id_almacen . "||" .
+                $fila->precio_facturado. "||" .
+                $fila->precio_simple. "||" .
+                $fila->stock_simple;
 
 
             ?>
@@ -93,6 +97,9 @@ if ($_SESSION["usuarioEmp"] != "") {
                 <td><?php echo $fila->nombre_producto; ?></td>
                 <td><?php echo $fila->codigo_producto; ?></td>
                 <td><?php echo $fila->descripcion; ?></td>
+                <td><?php echo $fila->precio_facturado; ?></td>
+                <td><?php echo $fila->precio_simple; ?></td>
+                <td><?php echo $fila->stock_simple; ?></td>
                 <td><?php echo $fila->fecha_modificacion; ?></td>
                 
                 <!--  <td><button class="btn btn-success btn-xs">Activo</button> </td> -->
@@ -241,6 +248,30 @@ if ($_SESSION["usuarioEmp"] != "") {
             </div>
           </div>
 
+          <div class="form-group">
+            <label>Precio Facturado</label>
+            <div class="input-group">
+              <span class="input-group-addon"><i class="fa fa-money"></i></span>
+              <input type="number" class="form-control input-lx" name="nuevoPfact" id="nuevoPfact" placeholder="Precio facturado" required="" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Precio Simple</label>
+            <div class="input-group">
+              <span class="input-group-addon"><i class="fa fa-money"></i></span>
+              <input type="number" class="form-control input-lx" name="nuevoPSimp" id="nuevoPSimp" placeholder="Precio simple" required="" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Stock</label>
+            <div class="input-group">
+              <span class="input-group-addon"><i class="fa fa-money"></i></span>
+              <input type="number" class="form-control input-lx" name="nuevoStock" id="nuevoStock" placeholder="Stock" required="" autocomplete="off">
+            </div>
+          </div>
+
 
         </div>
       </div>
@@ -361,6 +392,30 @@ if ($_SESSION["usuarioEmp"] != "") {
             </div>
           </div>
 
+          <div class="form-group">
+            <label>Precio Facturado</label>
+            <div class="input-group">
+              <span class="input-group-addon"><i class="fa fa-money"></i></span>
+              <input type="number" class="form-control input-lx" name="editPfact" id="editPfact" placeholder="Precio facturado" required="" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Precio Simple</label>
+            <div class="input-group">
+              <span class="input-group-addon"><i class="fa fa-money"></i></span>
+              <input type="number" class="form-control input-lx" name="editPSimp" id="editPSimp" placeholder="Precio simple" required="" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Stock</label>
+            <div class="input-group">
+              <span class="input-group-addon"><i class="fa fa-money"></i></span>
+              <input type="number" class="form-control input-lx" name="editStock" id="editStock" placeholder="Stock" required="" autocomplete="off">
+            </div>
+          </div>
+
 
         </div>
       </div>
@@ -444,6 +499,9 @@ if ($_SESSION["usuarioEmp"] != "") {
       var selectNuevoalmacen = 1//$('#selectNuevoalmacen').val(); hard code almacen 1
       var tipo_user = $('#tipo_user').val();
       var idUsuario = $('#idUsuario').val();
+      var nuevoPfact = $('#nuevoPfact').val();
+      var nuevoPSimp = $('#nuevoPSimp').val();
+      var nuevoStock = $('#nuevoStock').val();
       var btnguardarprod = $('#btnguardarprod').val();
       const pasoValidacion = await pasoValidacionCamposDeFormularioProducto();
       console.log(pasoValidacion);
@@ -469,6 +527,9 @@ if ($_SESSION["usuarioEmp"] != "") {
         formDataProd.append('idUsuario', idUsuario);
         formDataProd.append('btnguardarprod', btnguardarprod);
         formDataProd.append('selectNuevoalmacen', selectNuevoalmacen);
+        formDataProd.append('nuevoPfact', nuevoPfact);
+        formDataProd.append('nuevoPSimp', nuevoPSimp);
+        formDataProd.append('nuevoStock', nuevoStock);
 
         try {
           const response = await $.ajax({
@@ -521,6 +582,9 @@ if ($_SESSION["usuarioEmp"] != "") {
       var selecteditalmacen = $('#selecteditalmacen').val();
       var tipo_user_edit = $('#tipo_user_edit').val();
       var idUsuario_edit = $('#idUsuario_edit').val();
+      var editPfact = $('#editPfact').val();
+      var editPSimp = $('#editPSimp').val();
+      var editStock = $('#editStock').val();
       const pasoValidacion = await pasoValidacionCamposDeFormularioProductoEditar()
 
       if ((editNombre == '') 
@@ -547,6 +611,9 @@ if ($_SESSION["usuarioEmp"] != "") {
         formDataeditProd.append('selecteditalmacen', selecteditalmacen);
         formDataeditProd.append('tipo_user_edit', tipo_user_edit);
         formDataeditProd.append('idUsuario_edit', idUsuario_edit);
+        formDataeditProd.append('editPfact', editPfact);
+        formDataeditProd.append('editPSimp', editPSimp);
+        formDataeditProd.append('editStock', editStock);
 
         $.ajax({
           url: 'controladores/productos.controlador.php',
@@ -598,6 +665,9 @@ if ($_SESSION["usuarioEmp"] != "") {
     $('#selecteditMarca').val(f[4]);
     $('#selecteditCateg').val(f[5]);
     $('#selecteditalmacen').val(f[6]);
+    $('#editPfact').val(f[7]);
+    $('#editPSimp').val(f[8]);
+    $('#editStock').val(f[9]);
 
     // $('#textidalim').text(f[0]);
   }

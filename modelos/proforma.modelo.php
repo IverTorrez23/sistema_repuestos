@@ -12,6 +12,7 @@
 		private $usuario_baja;
 		private $fecha_baja;
 		private $fecha_registro;
+		private $monto_dolar;
 
 		public function Venta()
 		{
@@ -26,6 +27,7 @@
 			$this->usuario_baja = 0;
 			$this->fecha_baja = "";
 			$this->fecha_registro= "";
+			$this->monto_dolar= 0;
 		}
 
 		public function setid_proforma($valor)
@@ -113,6 +115,14 @@
 		{
 			return $this->fecha_registro;
 		}
+		public function set_montoDolar($valor)
+		{
+			$this->monto_dolar = $valor;
+		}
+		public function get_montoDolar()
+		{
+			return $this->monto_dolar;
+		}
 
 
 
@@ -126,7 +136,8 @@
 										 estado,
 										 usuario_baja,
 										 fecha_baja,
-										 fecha_registro) 
+										 fecha_registro,
+										 monto_dolar) 
 								  VALUES('$this->fecha_proforma',
 								         '$this->fecha_valido_hasta',
 										 '$this->monto_proforma',
@@ -135,7 +146,8 @@
 										 '$this->estado',
 										 '$this->usuario_baja',
 										 '$this->fecha_baja',
-										 '$this->fecha_registro')";
+										 '$this->fecha_registro',
+										 '$this->monto_dolar')";
 			if (parent::ejecutar($sql))
 				return true;
 			else
@@ -441,11 +453,14 @@
 						COALESCE(c.nombre_marca, 'Sin Marca') AS nombre_marca, 
 						a.precio_venta_escogido, 
 						a.subtotal_proforma, 
-						e.monto_proforma 
+						e.monto_proforma,
+						a.porcentaje_descuento,
+						a.precio_con_descuento,
+						e.monto_dolar
 					FROM tb_proforma_producto AS a
 					INNER JOIN tb_proforma AS e ON a.id_proforma  = e.id_proforma 
-					INNER JOIN tb_compra_producto AS d ON a.id_compra_producto = d.id_compra_producto
-					INNER JOIN tb_producto AS b ON d.id_producto = b.id_producto
+					-- INNER JOIN tb_compra_producto AS d ON a.id_compra_producto = d.id_compra_producto
+					INNER JOIN tb_producto AS b ON b.id_producto = a.id_compra_producto
 					LEFT JOIN tb_marca AS c ON b.id_marca = c.id_marca
 					-- Si quisieras agregar categoría en el futuro:
 					-- LEFT JOIN tb_categoria AS cat ON b.id_categoria = cat.id_categoria 
