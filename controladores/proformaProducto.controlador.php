@@ -86,12 +86,14 @@ if (isset($_POST["idproductoventa"]))/*preguntamos si la variable idproductosven
         $objventa->set_idCompraProducto($_POST['idproductoventa']); 	
 	   	$objventa->set_idProforma($_POST['idventa']);
         $objventa->set_PrecioCompraProd($precioCompraProdReal);
-        $objventa->set_PrecioVentaEscogido($precioUnitario);
+        $objventa->set_PrecioVentaEscogido($_POST['textPrecioProd']);
 	   	$objventa->set_PrecioVentaFacturado($precioventaFactEstablecido);/*ES EL PRECIO QUE SE ESTA VENDIENDO*/
 	   	
 	   	$objventa->set_PrecioUniTarioVenta($precioventaEstable);//antes $precioVentaEstablecido
 		$objventa->set_PrecioDescuento($precioDescuento);
         $objventa->set_estado("Activo");
+		$objventa->set_porcentajeDescuento($_POST['textPorcenDesc']);
+		$objventa->set_precioConDescuento($_POST['textPrecioConDescuento']);
 	   	if ($objventa->guardarProformaProducto()) 
 	   	{
             echo 1;	

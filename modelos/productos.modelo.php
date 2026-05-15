@@ -18,6 +18,8 @@ class Producto extends Conexion{
 	private $fecha_baja;
 	private $fecha_modificacion;
 	private $id_almacen;
+	private $precio_facturado;
+	private $precio_simple;
 
 	public function Producto()
 	{
@@ -39,6 +41,8 @@ class Producto extends Conexion{
 		$this->fecha_baja="";
 		$this->fecha_modificacion="";
 		$this->id_almacen=0;
+		$this->precio_facturado=0;
+		$this->precio_simple=0;
 
 	}
 
@@ -175,6 +179,23 @@ class Producto extends Conexion{
 		return $this->id_almacen;
 	}
 
+	public function set_precioFacturado($valor)
+	{
+		$this->precio_facturado=$valor;
+	}
+	public function get_precioFacturado()
+	{
+		return $this->precio_facturado;
+	}
+	public function set_precioSimple($valor)
+	{
+		$this->precio_simple=$valor;
+	}
+	public function get_precioSimple()
+	{
+		return $this->precio_simple;
+	}
+
 	
 	
 
@@ -195,7 +216,9 @@ class Producto extends Conexion{
 			                          usuario_baja,
 			                          fecha_baja,
 			                          fecha_modificacion,
-			                          id_almacen) 
+			                          id_almacen,
+									  precio_facturado,
+									  precio_simple) 
 		                       VALUES('$this->nombre_producto',
 		                       	      '$this->codigo_producto',
 		                       	      '$this->descripcion',
@@ -210,7 +233,9 @@ class Producto extends Conexion{
 		                       	      '$this->usuario_baja',
 		                       	      '$this->fecha_baja',
 		                       	      '$this->fecha_modificacion',
-		                       	      '$this->id_almacen')";
+		                       	      '$this->id_almacen',
+									  '$this->precio_facturado',
+									  '$this->precio_simple')";
 		if (parent::ejecutar($sql)) 
 			return true;
 		else
@@ -243,7 +268,9 @@ class Producto extends Conexion{
 		            a.fecha_alta,
 		            a.fecha_modificacion,
 		            d.id_almacen,
-		            d.nombre_almacen
+		            d.nombre_almacen,
+					a.precio_facturado,
+					a.precio_simple
 		        FROM tb_producto as a
 		  left join tb_marca as b
 		          on a.id_marca=b.id_marca
@@ -295,7 +322,10 @@ WHERE tb_marca.id_marca=tb_producto.id_marca AND tb_categoria.id_categoria=tb_pr
 		             id_marca          ='$this->id_marca',
 		             id_categoria      ='$this->id_categoria',
 		             fecha_modificacion='$this->fecha_modificacion',
-		             id_almacen        ='$this->id_almacen'
+		             id_almacen        ='$this->id_almacen',
+					 stock_simple      ='$this->stock_simple',
+					 precio_facturado  ='$this->precio_facturado',
+					 precio_simple     ='$this->precio_simple'
 		       WHERE id_producto='$this->id_producto'";
 		if (parent::ejecutar($sql)) 
 			return true;
@@ -359,6 +389,8 @@ WHERE tb_marca.id_marca=tb_producto.id_marca AND tb_categoria.id_categoria=tb_pr
 					 stock_simple,
 					 usuario_alta,
 					 usuario_baja,
+					 precio_facturado,
+					 precio_simple,
 					 estado_producto 
 				FROM tb_producto 
 			   WHERE id_producto=$idprod ";
@@ -382,6 +414,19 @@ WHERE tb_marca.id_marca=tb_producto.id_marca AND tb_categoria.id_categoria=tb_pr
 			   AND p.estado_producto='Activo' ";
 		return parent::ejecutar($sql);
 
+	}
+	public function mostrarDetallesDeProducto($idprod)
+	{
+		$sql = "SELECT (tb_producto.id_producto) AS id_compra_producto, 
+		              (tb_producto.nombre_producto)AS nombrePrduct,
+					  (tb_producto.codigo_producto)AS codProduct,
+					  (tb_producto.precio_simple)AS precioVentaprod, 
+					  (tb_producto.precio_facturado)AS precioVentaProdFact,
+					  (tb_producto.stock_simple)AS stockActual,
+					  (tb_producto.descripcion) AS descripcion
+                 FROM tb_producto
+                WHERE tb_producto.id_producto=$idprod";
+		return parent::ejecutar($sql);
 	}
 	
 

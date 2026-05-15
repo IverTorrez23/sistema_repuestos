@@ -1,0 +1,16 @@
+ALTER TABLE tb_producto ADD precio_facturado DECIMAL(30, 2);
+ALTER TABLE tb_producto ADD precio_simple DECIMAL(30, 2);
+
+ALTER TABLE tb_proforma_producto ADD porcentaje_descuento int;
+ALTER TABLE tb_proforma_producto ADD precio_con_descuento DECIMAL(30, 2);
+
+ALTER TABLE tb_proforma ADD monto_dolar DECIMAL(30, 2);
+
+CREATE TABLE tb_tabla_config(
+ id_tabla_config int PRIMARY KEY AUTO_INCREMENT,
+ cambio_dolar DECIMAL(30, 2),
+ telefono varchar(10),
+ correo varchar(10)
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO tb_tabla_config(cambio_dolar,telefono,correo) VALUES(6.96,'','');

@@ -78,7 +78,9 @@ fecha_alta datetime,
 usuario_baja int,
 fecha_baja datetime,
 fecha_modificacion datetime,
-id_almacen   int
+id_almacen   int,
+precio_facturado DECIMAL(30, 2),
+precio_simple DECIMAL(30, 2)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE tb_cierre_caja(
@@ -265,7 +267,8 @@ id_empleado int,
 estado varchar(10),
 usuario_baja  int,
 fecha_baja datetime,
-fecha_registro datetime
+fecha_registro datetime,
+monto_dolar DECIMAL(30, 2)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE tb_proforma_producto(
@@ -279,5 +282,14 @@ precio_venta_escogido DECIMAL(30, 2),
 precio_venta_facturado DECIMAL(30, 2),
 precio_unitario_venta DECIMAL(30, 2),
 precio_descuento DECIMAL(30, 2),
-estado varchar(10)
+estado varchar(10),
+porcentaje_descuento int,
+precio_con_descuento DECIMAL(30, 2)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE tb_tabla_config(
+ id_tabla_config int PRIMARY KEY AUTO_INCREMENT,
+ cambio_dolar DECIMAL(30, 2),
+ telefono varchar(10),
+ correo varchar(10)
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -5,39 +5,31 @@ $idproforma = $_GET["codproforma"];
 
 require_once('tcpdf_include.php');
 
-
-include_once('../../../modelos/venta.modelo.php');
-include_once('../../../modelos/cuotaVenta.modelo.php');
 include_once('../../../modelos/proforma.modelo.php');
 class PDF extends TCPDF
 {
   //Cabecera de página
   function Header()
   {
-
-     $this->Image('images/logo-mecanizada.png',5,10, 70, 25, '', '', '', false, 300, '', false, false, 0, false,false,false);
-
+     $this->Image('images/logo-sinbordes.jpeg',5,5, 63, 43, '', '', '', false, 300, '', false, false, 0, false,false,false);
      $this->SetFont('','B',12);
-
      //$this->Cell(30,10,'Title',1,0,'C');
-
   }
 
   function Footer()
   {
+    $this->SetY(-30);
 
-
-
-    $this->SetY(-10);
-
-    $this->SetFont('', 'I', 8);
+    $this->SetFont('', 'I', 10);
+    $this->Cell(0, 0, 'Recibí Conforme: ', 0, 1, 'L');
+    $this->Cell(0, 0, 'Fecha:         /           / ', 0, 1, 'L');
+    $this->Cell(0, 0, 'C.I.:  ', 0, 1, 'L');
+    $this->Cell(0, 0, 'Telf.:  ', 0, 1, 'L');
+    $this->Cell(0, 0, 'Observaciones.:  ', 0, 1, 'L');
     // $this->Image('images/footer3.png',120,200,'', 10, '', '', '', false, 300, '', false, false, 0, false,false,false);
-    $this->Cell(0, 10, 'GRACIAS POR SU PREFERENCIA ', 0, 0, 'C');
+    //$this->Cell(0, 10, 'GRACIAS POR SU PREFERENCIA ', 0, 0, 'L');
   }
 }
-
-
-
 
 $pdf = new PDF('H', 'mm', 'A4', true, 'UTF-8', false);/*PARA HOJA TAMAÑO LEGAL SE PONE LEGAL EN MAYUSCULA*/
 
@@ -100,12 +92,14 @@ $pdf->Cell(0, 0, '                                                              
 $pdf->Cell(0, 0, '                                                                                 Montero - Bolivia', 0, 6, 'L', 0, '', 10);
 
 
-$pdf->Ln(5);
+$pdf->Ln(7);
 
-
-$pdf->SetFont('', '', 8);
+$pdf->SetFont('', 'B', 12);
 
 #Establecemos el margen inferior:
+$pdf->Cell(65, 0, 'PROFORMA', 1, 0, 'C');
+$pdf->Cell(20.5, 0, '', 1, 1, 'R'); 
+$pdf->SetFont('', '', 8); 
 $bloqueInfoEmpresa = <<<EOF
 <table   border="0.1px">
   <thead>
@@ -133,7 +127,6 @@ $bloqueInfoEmpresa = <<<EOF
       <th style="text-align:center; width: 10%; font-weight: bold;">Correo:</th>
       <th style="text-align:center; width: 24%;">$correoCliente</th>                            
     </tr>
-
   </thead>
 </table>
 EOF;
@@ -141,76 +134,48 @@ $pdf->writeHTML($bloqueInfoEmpresa, false, false, false, false, '');
 
 
 $pdf->Ln(1);
-/*$bloqueFecha = <<<EOF
-
-<table  style="width: 150px;">
-  <thead>
-     <tr style="background-color:#e8e8e8;">
-                  <th style="text-align:center; ">Lugar</th>
-                  <th style="text-align:center; ">Dia</th>
-                  <th style="text-align:center; ">Mes</th>  
-                  <th style="text-align:center; ">Año</th>               
-    </tr>
-
-  </thead>
-</table>
-EOF;
-$pdf->writeHTML($bloqueFecha, false, false, false, false, '');*/
-
-// ini_set('date.timezone','America/La_Paz');
-//          $dia=date("d");
-//          $mes=date("m");
-//          $anio=date("Y");
-//          $hora=date("H:i");
-//          $fechaHora=$fecha.' '.$hora;
 
 $anio = date("Y", $fechaComoEntero);
 $mes = date("m", $fechaComoEntero);
 $dia = date("d", $fechaComoEntero);
-/*$bloqueFechaDatos = <<<EOF
-
-<table  style="width: 150px;">
-  <thead>
-     <tr >
-                  <th style="text-align:center; ">Montero</th>
-                  <th style="text-align:center; ">$dia</th>
-                  <th style="text-align:center; ">$mes</th>  
-                  <th style="text-align:center; ">$anio</th>               
-    </tr>
-
-  </thead>
-</table>
-EOF;
-$pdf->writeHTML($bloqueFechaDatos, false, false, false, false, '');*/
 
 $pdf->Ln(2);
-
-
-
-
-//$pdf->Cell(0, 0, 'Señor(es) cliente: ' . $cliente, 0, 6, 'L', 0, '', 1);
-//$pdf->Cell(0, 0, 'Venta: ' . $tipoVenta, 0, 6, 'L', 0, '', 1);
-
 $pdf->Ln(2);
+// --- INICIO MARCA DE AGUA ---
+// Guardamos el estado actual del PDF
+$pdf->StartTransform();
+
+// Establecemos la transparencia (0.1 es muy suave, 1.0 es sólido)
+$pdf->SetAlpha(0.1); 
+
+// Insertamos la imagen. 
+// Ajusta los valores: 50 (X), 100 (Y), 100 (Ancho), 100 (Alto) según tu necesidad
+$pdf->Image('images/logo-marca-agua.png', 30, 75, 180, 150, '', '', '', false, 300, '', false, false, 0);
+
+// Restauramos la opacidad a 1 para que el texto se vea normal
+$pdf->SetAlpha(1);
+$pdf->StopTransform();
+// --- FIN MARCA DE AGUA ---
+$pdf->SetFont('', 'B',10);
+
+$pdf->Cell(0, 0, 'DETALLE ', 0, 1, 'C');
+$pdf->SetFont('', '',8);
 $bloqueCabeceraDetalle = <<<EOF
 
 <table border="0.1px">
   <thead>
      <tr id="fila1" style="background-color:#e8e8e8;">
-                  <th style="text-align:center;width: 10%; ">N°</th>
+                  <th style="text-align:center;width: 5%; ">N°</th>
                   <th style="text-align:center;width: 10%; ">Código</th>
-                  <th style="text-align:center;width: 50%; ">Producto</th>
+                  <th style="text-align:center;width: 32%; ">Descripción</th>
                   <th style="text-align:center;width: 10%; ">Cantidad</th>
-                  <th style="text-align:center;width: 10%; ">Precio Unitario Bs.</th>
-                  <th style="text-align:center;width: 10%; ">Sub Total Bs.</th>
-                 
-                 
+                  <th style="text-align:center;width: 10%; ">P. Unit.</th>
+                  <th style="text-align:center;width: 10%; ">Desc. %</th>
+                  <th style="text-align:center;width: 10%; ">P.U. c/Desc.</th>
+                  <th style="text-align:center;width: 13%; ">Total</th>              
     </tr>
 
   </thead>
-
-  
-
 </table>
 EOF;
 $pdf->writeHTML($bloqueCabeceraDetalle, false, false, false, false, '');
@@ -218,21 +183,25 @@ $pdf->writeHTML($bloqueCabeceraDetalle, false, false, false, false, '');
 
 $contador = 1;
 $totalVenta = 0;
+$totalProformaUsd=0;
 $obj = new Proforma();
 $resultado = $obj->nota_proforma($idproforma);
 while ($fila = mysqli_fetch_object($resultado)) {
   $totalVenta = $fila->monto_proforma;
+  $totalProformaUsd = $fila->monto_dolar;
   $bloqueDatosDetalle = <<<EOF
                                   <table border="0.1px" cellpadding="1">
                                   <thead>
                                   <tr style="page-break-inside: avoid; " nobr="true">
-                                  <th style="text-align:center; width: 10%;">$contador</th>
+                                  <th style="text-align:center; width: 5%;">$contador</th>
                                   <th style="text-align:right; width: 10%;">$fila->codigo_producto</th>
-                                     <th style="text-align:left; width: 50%;">$fila->nombre_producto - $fila->descripcion</th>
+                                     <th style="text-align:left; width: 32%;">$fila->nombre_producto - $fila->descripcion</th>
                                      
                                      <th style="text-align:right; width: 10%;">$fila->cantidad_prod</th>
                                      <th style="text-align:right; width: 10%;">$fila->precio_venta_escogido</th>
-                                     <th style="text-align:right;width: 10%; ">$fila->subtotal_proforma</th>                                
+                                     <th style="text-align:right; width: 10%;">$fila->porcentaje_descuento</th>
+                                     <th style="text-align:right; width: 10%;">$fila->precio_con_descuento</th>
+                                     <th style="text-align:right;width: 13%; ">$fila->subtotal_proforma</th>                                
                                   </tr>
                                   </thead>
                                   </table>
@@ -244,54 +213,54 @@ while ($fila = mysqli_fetch_object($resultado)) {
 
   $contador++;
 }
-/***************************TABLA TOTAL EGRESOS DE LAS ORDENES*************/
-// $totalventasDecimal=number_format((float)$totalMontoVentas, 2, '.', '');
-$bloqueTotal = <<<EOF
-<table border="0.1px" cellpadding="1" >
-<tr style="page-break-inside: avoid;" nobr="true">
-   <td style="text-align:center; width:90%;">TOTAL</td>
-   <td style="text-align:right; width:10%;">$totalVenta</td>
 
-</tr>
+// $bloqueTotal = <<<EOF
+// <table border="0.1px" cellpadding="1" >
+// <tr style="page-break-inside: avoid;" nobr="true">
+//    <td style="text-align:center; width:77%;">TOTAL</td>
+//    <td style="text-align:center; width:10%;">Bs</td>
+//    <td style="text-align:right; width:13%;">$totalVenta</td>
 
-</table>
-EOF;
+// </tr>
 
-$pdf->writeHTML($bloqueTotal, false, false, false, false, '');
+// </table>
+// EOF;
+
+//$pdf->writeHTML($bloqueTotal, false, false, false, false, '');
+$pdf->Ln(0);
+
+//$pdf->SetX(181.1); // 170mm de inicio + 30mm de celda = 200mm total
+
+//$pdf->Cell(26.5, 0, 'PROFORMA', 1, 1, 'R');
 
 
+$anchoTotal = 47; // 30 de la primera celda + 30 de la segunda
 
+// 1. Movemos el cursor a la derecha (Ancho de página - margen derecho - ancho de las dos celdas)
+$pdf->SetX($pdf->getPageWidth() - $pdf->getMargins()['right'] - $anchoTotal);
+
+// 2. Primera celda: usamos '0' para que la siguiente aparezca al lado
+$pdf->Cell(20.5, 0, 'Total Bs', 1, 0, 'R'); 
+
+// 3. Segunda celda: usamos '1' para que, después de esta, el cursor sí baje a la siguiente línea
+$pdf->Cell(26.5, 0, $totalVenta, 1, 1, 'R');
+$pdf->Ln(0);
+$anchoTotal = 47; // 30 de la primera celda + 30 de la segunda
+
+// 1. Movemos el cursor a la derecha (Ancho de página - margen derecho - ancho de las dos celdas)
+$pdf->SetX($pdf->getPageWidth() - $pdf->getMargins()['right'] - $anchoTotal);
+
+// 2. Primera celda: usamos '0' para que la siguiente aparezca al lado
+$pdf->Cell(20.5, 0, 'Total $us', 1, 0, 'R'); 
+
+// 3. Segunda celda: usamos '1' para que, después de esta, el cursor sí baje a la siguiente línea
+$pdf->Cell(26.5, 0, $totalProformaUsd, 1, 1, 'R');
 /*****************LISTADO DE CUOTAS******************** */
-
-
 
 $pdf->SetMargins(3, 30, 2.5);
 $pdf->Ln(5);
-// $pdf->SetFont('', 'regularB', 17);
-// $pdf->Cell(0, 0, 'BOLSAS A LA VENTA:', 0, 6, 'C', 0, '', 1);
-// $pdf->Ln(1);
-// $pdf->SetMargins(3, 30, 2.5);
-
-// $pdf->Cell(0, 0, '60kg - 50kg - 46kg - 25kg - 11.5kg', 0, 6, 'C', 0, '', 1);
-
-// $pdf->SetMargins(3, 30, 2.5);
-// $pdf->SetFont('', '', 10);
-// $pdf->Ln(4);
-// $pdf->Cell(0, 0, '                   LAS BOLSAS ENTREGADAS A CREDITO DEBEN SER CANCELADAS DENTRO DE 15 DIAS HABILES', 0, 6, 'L', 0, '', 1);
-// $pdf->SetFont('', '', 15);
-// $pdf->Cell(0, 0, '       ¡IMPRESIÓN DE BOLSAS CON LOGOS PERZONALIZADOS!', 0, 6, 'C', 0, '', 1);
-// $pdf->SetFont('', '', 12);
-// $pdf->Cell(0, 0, '       REALIZA TUS PEDIDOS AQUÍ: 77334165', 0, 6, 'C', 0, '', 1);
-
-
-
 
 $pdf->Ln(20); // Espacio para que firmen
-
-// 'T' significa borde superior (Top)
-// $pdf->Cell(90, 0, 'FIRMA CLIENTE', 'T', 0, 'C'); 
-// $pdf->Cell(15, 0, '', 0, 0, 'C'); // Celda vacía de separación
-// $pdf->Cell(90, 0, 'FIRMA VENDEDOR', 'T', 1, 'C');
 
 $nameFile = 'proforma.pdf';
 ob_end_clean(); //LIMPIA ESPACIOS EN BLANCO PARA NO GENERAR ERROREA
